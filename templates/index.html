@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Catatan Harian</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>📔 Catatan Harian</h1>
+    <a class="tambah" href="{{ url_for('tambah') }}">+ Tambah Catatan</a>
+    <ul>
+        {% for isi in catatan %}
+            <li>{{ isi }} <a class="hapus" href="{{ url_for('hapus', id=loop.index0) }}">❌ Hapus</a></li>
+        {% else %}
+            <li><i>Tidak ada catatan.</i></li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
